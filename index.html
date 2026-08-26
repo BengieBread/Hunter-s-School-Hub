@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter's School Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --main: #ff2020;
+    --main-dark: #780000;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top, #720000, #260000 45%, #080000);
+
+    transition: .3s;
+}
+
+header {
+    padding: 22px;
+    background: rgba(30,0,0,.97);
+    border-bottom: 2px solid var(--main);
+    box-shadow: 0 0 25px rgba(255,0,0,.45);
+}
+
+header h1 {
+    margin: 0 0 18px;
+    text-shadow: 0 0 10px var(--main), 0 0 25px var(--main);
+}
+
+nav button,
+.game-button,
+.setting-button {
+    padding: 12px 18px;
+    margin: 5px;
+
+    background: var(--main-dark);
+    color: white;
+
+    border: 1px solid var(--main);
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-weight: bold;
+
+    transition: .15s;
+}
+
+nav button:hover,
+.game-button:hover,
+.setting-button:hover {
+    background: #b00000;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--main);
+}
+
+.page {
+    display: none;
+    padding: 30px 20px;
+}
+
+#home {
+    display: block;
+}
+
+.card {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(65,0,0,.97),
+            rgba(18,0,0,.97)
+        );
+
+    border: 1px solid #8b0000;
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.6);
+}
+
+.card h2 {
+    color: #ff5555;
+    text-shadow: 0 0 10px var(--main);
+}
+
+
+/* =========================
+   CLICKER
+========================= */
+
+.clicker-area {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.score {
+    font-size: 65px;
+    font-weight: bold;
+
+    color: #ff3030;
+
+    text-shadow:
+        0 0 10px red,
+        0 0 30px red;
+}
+
+.combo {
+    min-height: 30px;
+
+    color: #ffaaaa;
+
+    font-size: 21px;
+
+    font-weight: bold;
+}
+
+.click-button {
+    width: 230px;
+    height: 230px;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-size: 31px;
+    font-weight: bold;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ff6666,
+            #c00000 45%,
+            #500000
+        );
+
+    box-shadow:
+        0 12px 0 #350000,
+        0 20px 45px rgba(0,0,0,.7),
+        0 0 35px rgba(255,0,0,.7);
+}
+
+.click-button:active {
+    transform:
+        scale(.91)
+        translateY(9px);
+}
+
+
+/* =========================
+   PLATFORMER
+========================= */
+
+.platformer {
+    max-width: 1050px;
+    margin: auto;
+}
+
+#gameCanvas {
+    display: block;
+
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+
+    margin: 15px auto;
+
+    background: #090909;
+
+    border: 3px solid var(--main);
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(255,0,0,.45);
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    font-weight: bold;
+
+    color: #ffaaaa;
+
+    font-size: 17px;
+}
+
+.controls {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.level-message {
+    min-height: 25px;
+    color: #ff5555;
+    font-weight: bold;
+}
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+.settings-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px,1fr)
+        );
+
+    gap: 15px;
+
+    text-align: left;
+}
+
+.setting {
+    padding: 18px;
+
+    background:
+        rgba(0,0,0,.35);
+
+    border:
+        1px solid #650000;
+
+    border-radius: 12px;
+}
+
+.setting label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-title {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+.setting-description {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #999;
+
+    font-size: 12px;
+}
+
+.setting input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+
+    accent-color: red;
+}
+
+
+/* EAGLERCRAFT */
+
+.eaglercraft-frame {
+    width: 100%;
+    height: 700px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: white;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    color: #888;
+}
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+<h1>🔥 Hunter's School Hub 🔥</h1>
+
+<nav>
+
+<button onclick="showPage('home')">
+🏠 Home
+</button>
+
+<button onclick="showPage('games')">
+🎮 Games
+</button>
+
+<button onclick="showPage('eaglercraft')">
+⛏️ Eaglercraft
+</button>
+
+<button onclick="showPage('settings')">
+⚙️ Settings
+</button>
+
+<button onclick="showPage('about')">
+ℹ️ About
+</button>
+
+</nav>
+
+</header>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<div id="home" class="page">
+
+<div class="card">
+
+<h2>🔥 Welcome!</h2>
+
+<p>
+Welcome to Hunter's School Hub!
+</p>
+
+<p>
+Play games and explore the site.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     GAMES
+========================= -->
+
+<div id="games" class="page">
+
+<div class="card">
+
+<h2>🎮 Games</h2>
+
+<p>Choose a game:</p>
+
+<button
+class="game-button"
+onclick="showClicker()">
+
+🖱️ Super Clicker
+
+</button>
+
+<button
+class="game-button"
+onclick="showPlatformer()">
+
+🏃 Red Runner
+
+</button>
+
+</div>
+
+
+<!-- =========================
+     CLICKER
+========================= -->
+
+<div
+id="clicker"
+class="card clicker-area"
+style="display:none;">
+
+<h2>🔥 SUPER CLICKER 🔥</h2>
+
+<p>
+Click as fast as you can!
+</p>
+
+<div
+id="score"
+class="score">
+
+0
+
+</div>
+
+<div
+id="combo"
+class="combo">
+
+Ready?
+
+</div>
+
+<br>
+
+<button
+id="clickButton"
+class="click-button"
+onclick="clickGame(event)">
+
+CLICK!
+
+</button>
+
+<br><br>
+
+<button
+class="game-button"
+onclick="resetGame()">
+
+🔄 Reset
+
+</button>
+
+<button
+class="game-button"
+onclick="hideClicker()">
+
+← Back
+
+</button>
+
+</div>
+
+
+<!-- =========================
+     PLATFORMER
+========================= -->
+
+<div
+id="platformer"
+class="card platformer"
+style="display:none;">
+
+<h2>
+🏃 RED RUNNER
+</h2>
+
+<p>
+Complete all 10 levels!
+</p>
+
+
+<div class="game-info">
+
+<span>
+📍 Level:
+<strong id="level">
+1
+</strong>
+/ 10
+</span>
+
+<span>
+🪙 Coins:
+<strong id="coins">
+0
+</strong>
+</span>
+
+<span>
+❤️ Lives:
+<strong id="lives">
+3
+</strong>
+</span>
+
+<span>
+⭐ Score:
+<strong id="platformScore">
+0
+</strong>
+</span>
+
+</div>
+
+
+<div
+id="levelMessage"
+class="level-message">
+
+</div>
+
+
+<canvas
+id="gameCanvas"
+width="960"
+height="540">
+</canvas>
+
+
+<div class="controls">
+
+⬅️ ➡️ / A D = Move
+&nbsp;&nbsp;&nbsp;
+⬆️ W / SPACE = Jump
+
+</div>
+
+
+<br>
+
+
+<button
+class="game-button"
+onclick="restartPlatformer()">
+
+🔄 Restart Level
+
+</button>
+
+
+<button
+class="game-button"
+onclick="hidePlatformer()">
+
+← Back
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     EAGLERCRAFT
+========================= -->
+
+<div
+id="eaglercraft"
+class="page">
+
+<div class="card">
+
+<h2>⛏️ Eaglercraft</h2>
+
+<p>
+Eaglercraft website
+</p>
+
+<iframe
+class="eaglercraft-frame"
+src="https://eaglercraft.com/"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     SETTINGS
+========================= -->
+
+<div
+id="settings"
+class="page">
+
+<div class="card">
+
+<h2>⚙️ Settings</h2>
+
+<p>
+Customize your website.
+</p>
+
+<div class="settings-grid">
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Animations
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Click Sounds
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Particles
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Floating +1
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Button Effects
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Glow Effects
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Screen Shake
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Combo Counter
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Auto Save
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+<div class="setting">
+<label>
+<span class="setting-title">
+Dark Mode
+</span>
+<input type="checkbox" checked>
+</label>
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<div
+id="about"
+class="page">
+
+<div class="card">
+
+<h2>ℹ️ About</h2>
+
+<p>
+Made by <strong>Hunter Lee</strong>
+</p>
+
+<p>
+🔥 Hunter's School Hub
+</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+Hunter's School Hub © 2026
+
+</footer>
+
+
+<script>
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+function showPage(page) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(section) {
+
+            section.style.display = "none";
+
+        });
+
+    document
+        .getElementById(page)
+        .style.display = "block";
+
+}
+
+
+/* =========================
+   CLICKER
+========================= */
+
+let score = 0;
+let combo = 0;
+let lastClick = 0;
+
+
+function showClicker() {
+
+    document
+        .getElementById("clicker")
+        .style.display = "block";
+
+    document
+        .getElementById("platformer")
+        .style.display = "none";
+
+}
+
+
+function hideClicker() {
+
+    document
+        .getElementById("clicker")
+        .style.display = "none";
+
+}
+
+
+function clickGame() {
+
+    score++;
+
+    const now = Date.now();
+
+    if (now - lastClick < 1000) {
+        combo++;
+    }
+    else {
+        combo = 1;
+    }
+
+    lastClick = now;
+
+    document
+        .getElementById("score")
+        .textContent = score;
+
+    document
+        .getElementById("combo")
+        .textContent =
+        "🔥 Combo: " + combo;
+
+}
+
+
+/* =========================
+   PLATFORMER VARIABLES
+========================= */
+
+const canvas =
+    document.getElementById("gameCanvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+let keys = {};
+
+let player;
+
+let platforms;
+
+let coinsList;
+
+let enemies;
+
+let goal;
+
+let cameraX;
+
+let gameCoins;
+
+let lives;
+
+let platformScore;
+
+let currentLevel = 1;
+
+let gameWon = false;
+
+let gameStarted = false;
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(e) {
+
+        keys[e.key.toLowerCase()] = true;
+
+        if (
+            [
+                " ",
+                "arrowup",
+                "arrowdown",
+                "arrowleft",
+                "arrowright"
+            ].includes(
+                e.key.toLowerCase()
+            )
+        ) {
+
+            e.preventDefault();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    function(e) {
+
+        keys[e.key.toLowerCase()] = false;
+
+    }
+);
+
+
+/* =========================
+   LEVEL DATA
+========================= */
+
+const levels = [
+
+/* LEVEL 1 */
+
+{
+    width: 2000,
+
+    platforms: [
+        [0,500,700,40],
+        [780,500,500,40],
+        [1360,500,600,40],
+
+        [250,410,150,25],
+        [500,340,150,25],
+
+        [850,400,160,25],
+        [1080,330,160,25],
+
+        [1430,400,160,25],
+        [1680,320,150,25]
+    ],
+
+    coins: [
+        [300,370],
+        [550,300],
+        [900,360],
+        [1130,290],
+        [1480,360],
+        [1730,280]
+    ],
+
+    enemies: [
+        [580,300],
+        [930,360],
+        [1500,460]
+    ],
+
+    goal: [1840,420]
+},
+
+
+/* LEVEL 2 */
+
+{
+    width: 2200,
+
+    platforms: [
+        [0,500,450,40],
+        [550,500,350,40],
+        [1000,500,400,40],
+        [1500,500,700,40],
+
+        [180,400,130,25],
+        [400,330,130,25],
+        [650,390,150,25],
+        [850,300,130,25],
+        [1100,390,140,25],
+        [1300,310,150,25],
+        [1600,400,150,25],
+        [1850,320,160,25]
+    ],
+
+    coins: [
+        [220,360],
+        [450,290],
+        [700,350],
+        [900,260],
+        [1150,350],
+        [1360,270],
+        [1660,360],
+        [1920,280]
+    ],
+
+    enemies: [
+        [350,460],
+        [720,350],
+        [1160,350],
+        [1700,460]
+    ],
+
+    goal: [2100,420]
+},
+
+
+/* LEVEL 3 */
+
+{
+    width: 2400,
+
+    platforms: [
+        [0,500,500,40],
+        [600,500,300,40],
+        [1000,500,300,40],
+        [1400,500,300,40],
+        [1800,500,600,40],
+
+        [100,400,130,25],
+        [350,330,130,25],
+        [620,400,130,25],
+        [800,320,130,25],
+        [1050,390,130,25],
+        [1230,300,130,25],
+        [1450,390,130,25],
+        [1650,310,130,25],
+        [1900,400,130,25],
+        [2150,300,130,25]
+    ],
+
+    coins: [
+        [140,360],
+        [390,290],
+        [660,360],
+        [840,280],
+        [1090,350],
+        [1270,260],
+        [1490,350],
+        [1690,270],
+        [1940,360],
+        [2190,260]
+    ],
+
+    enemies: [
+        [250,460],
+        [680,460],
+        [1100,460],
+        [1500,460],
+        [2000,460]
+    ],
+
+    goal: [2280,420]
+},
+
+
+/* LEVEL 4 */
+
+{
+    width: 2600,
+
+    platforms: [
+        [0,500,350,40],
+        [450,500,300,40],
+        [850,500,300,40],
+        [1250,500,300,40],
+        [1650,500,300,40],
+        [2050,500,550,40],
+
+        [250,380,140,25],
+        [500,300,140,25],
+        [700,390,140,25],
+        [950,300,140,25],
+        [1150,390,140,25],
+        [1350,300,140,25],
+        [1550,390,140,25],
+        [1750,300,140,25],
+        [1950,390,140,25],
+        [2200,300,150,25]
+    ],
+
+    coins: [
+        [290,340],
+        [540,260],
+        [740,350],
+        [990,260],
+        [1190,350],
+        [1390,260],
+        [1590,350],
+        [1790,260],
+        [1990,350],
+        [2240,260]
+    ],
+
+    enemies: [
+        [520,460],
+        [900,460],
+        [1300,460],
+        [1700,460],
+        [2150,460]
+    ],
+
+    goal: [2520,420]
+},
+
+
+/* LEVEL 5 */
+
+{
+    width: 2800,
+
+    platforms: [
+        [0,500,500,40],
+        [600,500,400,40],
+        [1100,500,300,40],
+        [1500,500,300,40],
+        [1900,500,300,40],
+        [2300,500,500,40],
+
+        [150,390,120,25],
+        [350,300,120,25],
+        [650,380,120,25],
+        [850,280,120,25],
+        [1150,380,120,25],
+        [1350,280,120,25],
+        [1550,380,120,25],
+        [1750,280,120,25],
+        [1950,380,120,25],
+        [2150,280,120,25],
+        [2350,380,120,25],
+        [2550,280,120,25]
+    ],
+
+    coins: [
+        [190,350],
+        [390,260],
+        [690,340],
+        [890,240],
+        [1190,340],
+        [1390,240],
+        [1590,340],
+        [1790,240],
+        [1990,340],
+        [2190,240],
+        [2390,340],
+        [2590,240]
+    ],
+
+    enemies: [
+        [700,460],
+        [1200,460],
+        [1600,460],
+        [2000,460],
+        [2400,460]
+    ],
+
+    goal: [2700,420]
+},
+
+
+/* LEVEL 6 */
+
+{
+    width: 3000,
+
+    platforms: [
+        [0,500,400,40],
+        [500,500,300,40],
+        [900,500,300,40],
+        [1300,500,300,40],
+        [1700,500,300,40],
+        [2100,500,300,40],
+        [2500,500,500,40],
+
+        [200,380,120,25],
+        [450,300,120,25],
+        [650,400,120,25],
+        [850,320,120,25],
+        [1050,390,120,25],
+        [1250,300,120,25],
+        [1450,390,120,25],
+        [1650,300,120,25],
+        [1850,390,120,25],
+        [2050,300,120,25],
+        [2250,390,120,25],
+        [2450,300,120,25],
+        [2650,390,120,25],
+        [2800,300,120,25]
+    ],
+
+    coins: [
+        [240,340],
+        [490,260],
+        [690,360],
+        [890,280],
+        [1090,350],
+        [1290,260],
+        [1490,350],
+        [1690,260],
+        [1890,350],
+        [2090,260],
+        [2290,350],
+        [2490,260],
+        [2690,350],
+        [2840,260]
+    ],
+
+    enemies: [
+        [550,460],
+        [950,460],
+        [1350,460],
+        [1750,460],
+        [2150,460],
+        [2550,460]
+    ],
+
+    goal: [2920,420]
+},
+
+
+/* LEVEL 7 */
+
+{
+    width: 3200,
+
+    platforms: [
+        [0,500,300,40],
+        [400,500,300,40],
+        [800,500,300,40],
+        [1200,500,300,40],
+        [1600,500,300,40],
+        [2000,500,300,40],
+        [2400,500,300,40],
+        [2800,500,400,40],
+
+        [120,380,130,25],
+        [350,280,130,25],
+        [550,380,130,25],
+        [750,280,130,25],
+        [950,380,130,25],
+        [1150,280,130,25],
+        [1350,380,130,25],
+        [1550,280,130,25],
+        [1750,380,130,25],
+        [1950,280,130,25],
+        [2150,380,130,25],
+        [2350,280,130,25],
+        [2550,380,130,25],
+        [2750,280,130,25],
+        [2950,380,130,25]
+    ],
+
+    coins: [
+        [160,340],
+        [390,240],
+        [590,340],
+        [790,240],
+        [990,340],
+        [1190,240],
+        [1390,340],
+        [1590,240],
+        [1790,340],
+        [1990,240],
+        [2190,340],
+        [2390,240],
+        [2590,340],
+        [2790,240],
+        [2990,340]
+    ],
+
+    enemies: [
+        [450,460],
+        [850,460],
+        [1250,460],
+        [1650,460],
+        [2050,460],
+        [2450,460],
+        [2850,460]
+    ],
+
+    goal: [3100,420]
+},
+
+
+/* LEVEL 8 */
+
+{
+    width: 3400,
+
+    platforms: [
+        [0,500,350,40],
+        [450,500,350,40],
+        [900,500,350,40],
+        [1350,500,350,40],
+        [1800,500,350,40],
+        [2250,500,350,40],
+        [2700,500,350,40],
+        [3150,500,250,40],
+
+        [180,390,120,25],
+        [480,300,120,25],
+        [700,390,120,25],
+        [930,300,120,25],
+        [1150,390,120,25],
+        [1380,300,120,25],
+        [1600,390,120,25],
+        [1830,300,120,25],
+        [2050,390,120,25],
+        [2280,300,120,25],
+        [2500,390,120,25],
+        [2730,300,120,25],
+        [2950,390,120,25],
+        [3180,300,120,25]
+    ],
+
+    coins: [
+        [220,350],
+        [520,260],
+        [740,350],
+        [970,260],
+        [1190,350],
+        [1420,260],
+        [1640,350],
+        [1870,260],
+        [2090,350],
+        [2320,260],
+        [2540,350],
+        [2770,260],
+        [2990,350],
+        [3220,260]
+    ],
+
+    enemies: [
+        [500,460],
+        [950,460],
+        [1400,460],
+        [1850,460],
+        [2300,460],
+        [2750,460],
+        [3200,460]
+    ],
+
+    goal: [3330,420]
+},
+
+
+/* LEVEL 9 */
+
+{
+    width: 3600,
+
+    platforms: [
+        [0,500,300,40],
+        [400,500,300,40],
+        [800,500,300,40],
+        [1200,500,300,40],
+        [1600,500,300,40],
+        [2000,500,300,40],
+        [2400,500,300,40],
+        [2800,500,300,40],
+        [3200,500,400,40],
+
+        [100,400,120,25],
+        [300,300,120,25],
+        [500,400,120,25],
+        [700,300,120,25],
+        [900,400,120,25],
+        [1100,300,120,25],
+        [1300,400,120,25],
+        [1500,300,120,25],
+        [1700,400,120,25],
+        [1900,300,120,25],
+        [2100,400,120,25],
+        [2300,300,120,25],
+        [2500,400,120,25],
+        [2700,300,120,25],
+        [2900,400,120,25],
+        [3100,300,120,25],
+        [3300,400,120,25]
+    ],
+
+    coins: [
+        [140,360],
+        [340,260],
+        [540,360],
+        [740,260],
+        [940,360],
+        [1140,260],
+        [1340,360],
+        [1540,260],
+        [1740,360],
+        [1940,260],
+        [2140,360],
+        [2340,260],
+        [2540,360],
+        [2740,260],
+        [2940,360],
+        [3140,260],
+        [3340,360]
+    ],
+
+    enemies: [
+        [450,460],
+        [850,460],
+        [1250,460],
+        [1650,460],
+        [2050,460],
+        [2450,460],
+        [2850,460],
+        [3250,460]
+    ],
+
+    goal: [3480,420]
+},
+
+
+/* LEVEL 10 */
+
+{
+    width: 4000,
+
+    platforms: [
+        [0,500,400,40],
+        [500,500,350,40],
+        [950,500,350,40],
+        [1400,500,350,40],
+        [1850,500,350,40],
+        [2300,500,350,40],
+        [2750,500,350,40],
+        [3200,500,800,40],
+
+        [150,390,130,25],
+        [400,300,130,25],
+        [600,390,130,25],
+        [800,280,130,25],
+        [1050,390,130,25],
+        [1250,280,130,25],
+        [1500,390,130,25],
+        [1700,280,130,25],
+        [1950,390,130,25],
+        [2150,280,130,25],
+        [2400,390,130,25],
+        [2600,280,130,25],
+        [2850,390,130,25],
+        [3050,280,130,25],
+        [3300,390,130,25],
+        [3500,280,130,25],
+        [3700,390,130,25]
+    ],
+
+    coins: [
+        [190,350],
+        [440,260],
+        [640,350],
+        [840,240],
+        [1090,350],
+        [1290,240],
+        [1540,350],
+        [1740,240],
+        [1990,350],
+        [2190,240],
+        [2440,350],
+        [2640,240],
+        [2890,350],
+        [3090,240],
+        [3340,350],
+        [3540,240],
+        [3740,350]
+    ],
+
+    enemies: [
+        [550,460],
+        [1000,460],
+        [1450,460],
+        [1900,460],
+        [2350,460],
+        [2800,460],
+        [3250,460],
+        [3700,460]
+    ],
+
+    goal: [3920,420]
+}
+
+];
+
+
+/* =========================
+   CREATE LEVEL
+========================= */
+
+function createLevel(levelNumber) {
+
+    const data =
+        levels[levelNumber - 1];
+
+
+    player = {
+        x: 60,
+        y: 400,
+
+        width: 32,
+        height: 42,
+
+        vx: 0,
+        vy: 0,
+
+        speed: 5,
+        jump: 13,
+
+        grounded: false
+    };
+
+
+    platforms =
+        data.platforms.map(function(p) {
+
+            return {
+                x:p[0],
+                y:p[1],
+                w:p[2],
+                h:p[3]
+            };
+
+        });
+
+
+    coinsList =
+        data.coins.map(function(c) {
+
+            return {
+                x:c[0],
+                y:c[1],
+                collected:false
+            };
+
+        });
+
+
+    enemies =
+        data.enemies.map(function(e, index) {
+
+            return {
+                x:e[0],
+                y:e[1],
+
+                w:35,
+                h:40,
+
+                vx:
+                    index % 2 === 0
+                    ? 2
+                    : -2,
+
+                startX:e[0]
+
+            };
+
+        });
+
+
+    goal = {
+        x:data.goal[0],
+        y:data.goal[1],
+
+        w:45,
+        h:80
+    };
+
+
+    cameraX = 0;
+
+    gameCoins = 0;
+
+    gameWon = false;
+
+
+    document
+        .getElementById("level")
+        .textContent = levelNumber;
+
+
+    document
+        .getElementById("levelMessage")
+        .textContent =
+            "Level " +
+            levelNumber +
+            " — GO!";
+
+    updatePlatformInfo();
+
+}
+
+
+/* =========================
+   START PLATFORMER
+========================= */
+
+function showPlatformer() {
+
+    document
+        .getElementById("clicker")
+        .style.display = "none";
+
+    document
+        .getElementById("platformer")
+        .style.display = "block";
+
+
+    if (!gameStarted) {
+
+        currentLevel = 1;
+
+        lives = 3;
+
+        platformScore = 0;
+
+        gameStarted = true;
+
+        createLevel(currentLevel);
+
+    }
+
+}
+
+
+function hidePlatformer() {
+
+    document
+        .getElementById("platformer")
+        .style.display = "none";
+
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restartPlatformer() {
+
+    lives = 3;
+
+    createLevel(currentLevel);
+
+}
+
+
+/* =========================
+   COLLISION
+========================= */
+
+function rectanglesTouch(a,b) {
+
+    return (
+        a.x < b.x + b.w &&
+        a.x + a.width > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.height > b.y
+    );
+
+}
+
+
+/* =========================
+   UPDATE
+========================= */
+
+function updatePlatformer() {
+
+    if (
+        gameWon ||
+        lives <= 0
+    ) {
+        return;
+    }
+
+
+    /* MOVE */
+
+    if (
+        keys["arrowleft"] ||
+        keys["a"]
+    ) {
+
+        player.vx =
+            -player.speed;
+
+    }
+
+    else if (
+        keys["arrowright"] ||
+        keys["d"]
+    ) {
+
+        player.vx =
+            player.speed;
+
+    }
+
+    else {
+
+        player.vx *= .8;
+
+    }
+
+
+    /* JUMP */
+
+    if (
+        (
+            keys[" "] ||
+            keys["w"] ||
+            keys["arrowup"]
+        ) &&
+        player.grounded
+    ) {
+
+        player.vy =
+            -player.jump;
+
+        player.grounded =
+            false;
+
+    }
+
+
+    /* GRAVITY */
+
+    player.vy += .6;
+
+    player.x += player.vx;
+
+    player.y += player.vy;
+
+    player.grounded = false;
+
+
+    /* PLATFORMS */
+
+    platforms.forEach(function(p) {
+
+        if (
+            player.x < p.x + p.w &&
+            player.x + player.width > p.x &&
+            player.y + player.height >= p.y &&
+            player.y + player.height <= p.y + 28 &&
+            player.vy >= 0
+        ) {
+
+            player.y =
+                p.y - player.height;
+
+            player.vy = 0;
+
+            player.grounded = true;
+
+        }
+
+    });
+
+
+    /* COINS */
+
+    coinsList.forEach(function(c) {
+
+        if (c.collected) {
+            return;
+        }
+
+
+        let coin = {
+            x:c.x - 10,
+            y:c.y - 10,
+            w:20,
+            h:20
+        };
+
+
+        if (
+            player.x < coin.x + coin.w &&
+            player.x + player.width > coin.x &&
+            player.y < coin.y + coin.h &&
+            player.y + player.height > coin.y
+        ) {
+
+            c.collected = true;
+
+            gameCoins++;
+
+            platformScore += 100;
+
+            updatePlatformInfo();
+
+        }
+
+    });
+
+
+    /* ENEMIES */
+
+    enemies.forEach(function(e) {
+
+        e.x += e.vx;
+
+
+        if (
+            Math.abs(
+                e.x - e.startX
+            ) > 100
+        ) {
+
+            e.vx *= -1;
+
+        }
+
+
+        if (
+            player.x < e.x + e.w &&
+            player.x + player.width > e.x &&
+            player.y < e.y + e.h &&
+            player.y + player.height > e.y
+        ) {
+
+            loseLife();
+
+        }
+
+    });
+
+
+    /* FALL */
+
+    if (player.y > 650) {
+
+        loseLife();
+
+    }
+
+
+    /* GOAL */
+
+    if (
+        player.x < goal.x + goal.w &&
+        player.x + player.width > goal.x &&
+        player.y < goal.y + goal.h &&
+        player.y + player.height > goal.y
+    ) {
+
+        completeLevel();
+
+    }
+
+
+    /* CAMERA */
+
+    cameraX =
+        player.x - 250;
+
+
+    if (cameraX < 0) {
+        cameraX = 0;
+    }
+
+
+    const levelWidth =
+        levels[currentLevel - 1].width;
+
+
+    if (
+        cameraX >
+        levelWidth - canvas.width
+    ) {
+
+        cameraX =
+            levelWidth - canvas.width;
+
+    }
+
+}
+
+
+/* =========================
+   LOSE LIFE
+========================= */
+
+function loseLife() {
+
+    lives--;
+
+    updatePlatformInfo();
+
+
+    if (lives <= 0) {
+
+        document
+            .getElementById("levelMessage")
+            .textContent =
+                "💀 GAME OVER — press Restart Level";
+
+        return;
+
+    }
+
+
+    player.x = 60;
+
+    player.y = 400;
+
+    player.vx = 0;
+
+    player.vy = 0;
+
+
+    document
+        .getElementById("levelMessage")
+        .textContent =
+            "❤️ You lost a life!";
+
+
+}
+
+
+/* =========================
+   COMPLETE LEVEL
+========================= */
+
+function completeLevel() {
+
+    if (gameWon) {
+        return;
+    }
+
+
+    gameWon = true;
+
+    platformScore += 500;
+
+
+    updatePlatformInfo();
+
+
+    if (
+        currentLevel < 10
+    ) {
+
+        document
+            .getElementById("levelMessage")
+            .textContent =
+                "🎉 Level complete!";
+
+
+        setTimeout(function() {
+
+            currentLevel++;
+
+            lives = 3;
+
+            createLevel(
+                currentLevel
+            );
+
+        }, 1200);
+
+    }
+
+    else {
+
+        document
+            .getElementById("levelMessage")
+            .textContent =
+                "🏆 YOU BEAT ALL 10 LEVELS!";
+
+    }
+
+}
+
+
+/* =========================
+   HUD
+========================= */
+
+function updatePlatformInfo() {
+
+    document
+        .getElementById("coins")
+        .textContent =
+            gameCoins;
+
+    document
+        .getElementById("lives")
+        .textContent =
+            lives;
+
+    document
+        .getElementById("platformScore")
+        .textContent =
+            platformScore;
+
+}
+
+
+/* =========================
+   DRAW GAME
+========================= */
+
+function drawPlatformer() {
+
+    const data =
+        levels[currentLevel - 1];
+
+
+    /* BACKGROUND */
+
+    ctx.fillStyle =
+        "#120000";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    /* BACKGROUND LIGHT */
+
+    ctx.fillStyle =
+        "#360000";
+
+    ctx.fillRect(
+        0,
+        300,
+        canvas.width,
+        240
+    );
+
+
+    /* MOON */
+
+    ctx.fillStyle =
+        "#ff4444";
+
+    ctx.beginPath();
+
+    ctx.arc(
+        760 - cameraX * .12,
+        100,
+        45,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+
+    /* DISTANT BLOCKS */
+
+    ctx.fillStyle =
+        "#1d0000";
+
+    for (
+        let x = -cameraX % 200 - 200;
+        x < canvas.width + 300;
+        x += 200
+    ) {
+
+        ctx.fillRect(
+            x,
+            410,
+            130,
+            90
+        );
+
+    }
+
+
+    /* PLATFORMS */
+
+    platforms.forEach(function(p) {
+
+        ctx.fillStyle =
+            "#550000";
+
+        ctx.fillRect(
+            p.x - cameraX,
+            p.y,
+            p.w,
+            p.h
+        );
+
+
+        ctx.fillStyle =
+            "#ff2222";
+
+        ctx.fillRect(
+            p.x - cameraX,
+            p.y,
+            p.w,
+            5
+        );
+
+    });
+
+
+    /* COINS */
+
+    coinsList.forEach(function(c) {
+
+        if (c.collected) {
+            return;
+        }
+
+
+        ctx.fillStyle =
+            "#ffd700";
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            c.x - cameraX,
+            c.y,
+            10,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+
+        ctx.fillStyle =
+            "#fff3a0";
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            c.x - cameraX - 3,
+            c.y - 3,
+            3,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    });
+
+
+    /* ENEMIES */
+
+    enemies.forEach(function(e) {
+
+        ctx.fillStyle =
+            "#8b00ff";
+
+        ctx.fillRect(
+            e.x - cameraX,
+            e.y,
+            e.w,
+            e.h
+        );
+
+
+        ctx.fillStyle =
+            "white";
+
+        ctx.fillRect(
+            e.x - cameraX + 7,
+            e.y + 8,
+            7,
+            7
+        );
+
+        ctx.fillRect(
+            e.x - cameraX + 21,
+            e.y + 8,
+            7,
+            7
+        );
+
+    });
+
+
+    /* GOAL */
+
+    ctx.fillStyle =
+        "#00ff66";
+
+    ctx.fillRect(
+        goal.x - cameraX,
+        goal.y,
+        goal.w,
+        goal.h
+    );
+
+
+    ctx.fillStyle =
+        "white";
+
+    ctx.font =
+        "bold 14px Arial";
+
+    ctx.fillText(
+        "GOAL",
+        goal.x - cameraX - 2,
+        goal.y - 10
+    );
+
+
+    /* PLAYER */
+
+    ctx.fillStyle =
+        "#ff2222";
+
+    ctx.fillRect(
+        player.x - cameraX,
+        player.y,
+        player.width,
+        player.height
+    );
+
+
+    /* EYES */
+
+    ctx.fillStyle =
+        "white";
+
+    ctx.fillRect(
+        player.x - cameraX + 7,
+        player.y + 9,
+        6,
+        6
+    );
+
+    ctx.fillRect(
+        player.x - cameraX + 20,
+        player.y + 9,
+        6,
+        6
+    );
+
+
+    /* FINAL WIN SCREEN */
+
+    if (
+        gameWon &&
+        currentLevel === 10
+    ) {
+
+        ctx.fillStyle =
+            "rgba(0,0,0,.75)";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+
+        ctx.textAlign =
+            "center";
+
+
+        ctx.fillStyle =
+            "#00ff66";
+
+        ctx.font =
+            "bold 48px Arial";
+
+        ctx.fillText(
+            "🏆 YOU WIN!",
+            canvas.width / 2,
+            220
+        );
+
+
+        ctx.fillStyle =
+            "white";
+
+        ctx.font =
+            "24px Arial";
+
+        ctx.fillText(
+            "All 10 levels completed!",
+            canvas.width / 2,
+            270
+        );
+
+
+        ctx.fillText(
+            "Score: " + platformScore,
+            canvas.width / 2,
+            310
+        );
+
+
+        ctx.textAlign =
+            "left";
+
+    }
+
+
+    /* GAME OVER */
+
+    if (lives <= 0) {
+
+        ctx.fillStyle =
+            "rgba(0,0,0,.8)";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+
+        ctx.textAlign =
+            "center";
+
+
+        ctx.fillStyle =
+            "#ff2222";
+
+        ctx.font =
+            "bold 48px Arial";
+
+        ctx.fillText(
+            "💀 GAME OVER",
+            canvas.width / 2,
+            240
+        );
+
+
+        ctx.fillStyle =
+            "white";
+
+        ctx.font =
+            "22px Arial";
+
+        ctx.fillText(
+            "Press Restart Level",
+            canvas.width / 2,
+            285
+        );
+
+
+        ctx.textAlign =
+            "left";
+
+    }
+
+}
+
+
+/* =========================
+   GAME LOOP
+========================= */
+
+function gameLoop() {
+
+    updatePlatformer();
+
+    drawPlatformer();
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+lives = 3;
+
+platformScore = 0;
+
+createLevel(1);
+
+gameLoop();
+
+</script>
+
+</body>
+</html>
